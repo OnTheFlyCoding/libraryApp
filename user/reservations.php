@@ -78,8 +78,8 @@ foreach ($reservations as $r) {
   <body class="<?= $page_name ?>">
     <?php include_once (ROOT_PATH . '/include/header.php'); ?>
 
-    <main class="container pb-5">
-      <h2>My Reservations</h2>
+    <main id="main" class="container pb-5">
+      <h1 class="h2">My Reservations</h1>
       <p class="lead">
         Books you have reserved. Reservations last 7 days.
         You have <strong><?= $active_count ?> of <?= $max_reservations ?></strong> reservations.
@@ -96,9 +96,12 @@ foreach ($reservations as $r) {
         </div>
       <?php endif; ?>
 
+      <?php /* table-responsive: on small screens only the table scrolls sideways, not the whole page */ ?>
+      <div class="table-responsive">
       <table class="table table-striped table-hover align-middle">
+        <?php /* scope="col" tells screen readers each header names the column below it */ ?>
         <thead>
-          <tr><th>Book</th><th>Reserved On</th><th>Expires</th><th>Status</th><th>Action</th></tr>
+          <tr><th scope="col">Book</th><th scope="col">Reserved On</th><th scope="col">Expires</th><th scope="col">Status</th><th scope="col">Action</th></tr>
         </thead>
         <tbody>
           <?php /* Repeat the row below once per reservation; $r holds the current one (short for "reservation"). */ ?>
@@ -141,6 +144,7 @@ foreach ($reservations as $r) {
           <?php endif; ?>
         </tbody>
       </table>
+      </div>
     </main>
 
     <?php include_once (ROOT_PATH . '/include/footer.php'); ?>

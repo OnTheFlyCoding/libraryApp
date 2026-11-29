@@ -19,6 +19,9 @@ if (!isset($_SESSION)) { // Only include session if not already started
 $dashboards = [1 => '/admin/index.php', 2 => '/user/index.php', 3 => '/guest/index.php'];
 $brand_url = BASE_URL . ($dashboards[$_SESSION['user_role'] ?? 0] ?? '/index.php');
 ?>
+<?php /* Skip link: hidden until a keyboard user presses Tab, then it lets them jump past the navbar.
+         href="#main" goes to the element with id="main" (the <main> tag on each page). */ ?>
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
 <header class="mb-5">
   <nav class="navbar navbar-expand-lg" style="background-color: #1681c4;">
     <div class="container-fluid">

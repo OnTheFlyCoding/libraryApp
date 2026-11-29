@@ -39,3 +39,22 @@ body {
   color: var(--bs-body-color);
 }
 
+.bg-custom-blue {
+  background-color: #3476d2; /* replace with your hex or rgb blue */
+}
+
+
+/* Highlight active top-level navbar links in green */
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link[aria-current="page"],
+.navbar-nav .dropdown-toggle.active {
+    color: #21db08 !important;
+    font-weight: 600;
+}
+
+/* Highlight active dropdown items (inside Catalog) in green */
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item[aria-current="page"] {
+    background-color: #21db08 !important;
+    color: #ffffff !important;
+}

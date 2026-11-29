@@ -36,10 +36,10 @@ function dropdown_item($url, $text) {
          href="#main" goes to the element with id="main" (the <main> tag on each page). */ ?>
 <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
 <header class="mb-5">
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
+<nav class="navbar navbar-expand-lg bg-custom-blue">
   <div class="container-fluid">
     <a class="navbar-brand" href="<?php echo $brand_url; ?>">
-    <i class="bi bi-book" aria-hidden="true"></i> Library Prototype</a>
+    <i class="bi bi-book" aria-hidden="true"></i> Brisk Books</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -99,7 +99,7 @@ function dropdown_item($url, $text) {
         ?>
       </ul>
 
-      <button class="btn btn-outline-secondary btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
+      <button class="btn btn-outline-dark btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
         <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
       </button>
       <span class="navbar-text">

@@ -35,12 +35,7 @@ body {
   font-style: normal;
   margin: 0;
   padding: 0;
-  background-color: #f4f4f4;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
 }
 
-/* The footer is fixed to the bottom of the screen (include/footer.php).
-   This space at the bottom of the page lets the last table row or button
-   scroll up above the footer instead of being hidden behind it. */
-body {
-  padding-bottom: 4rem;
-}

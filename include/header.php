@@ -98,6 +98,10 @@ function dropdown_item($url, $text) {
           }
         ?>
       </ul>
+
+      <button class="btn btn-outline-secondary btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
       <span class="navbar-text">
         <?php
             /* User Information & Logout */
@@ -113,3 +117,24 @@ function dropdown_item($url, $text) {
   </div>
 </nav>
 </header>
+<script>
+  (() => {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-bs-theme', theme);
+      icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+    };
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    applyTheme(savedTheme);
+
+    btn.addEventListener('click', () => {
+      const nextTheme = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', nextTheme);
+      applyTheme(nextTheme);
+    });
+  })();
+</script>

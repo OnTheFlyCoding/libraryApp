@@ -26,8 +26,32 @@
     "YTLC" 514,
     "YTUC" 712;
 } */
-
+@keyframes floating {
+  0%{
+    transform: translateY(0px);
+  }
+  50%{
+    transform: translateY(-8px);
+  }
+  100%{
+    transform: translateY(0px);
+  }
+}
+@keyframes fadeIn{
+  from{
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
 html,
+main{
+  animation: fadeIn .5s  ease;
+  padding-bottom: 4rem;
+}
 body {
   font-family: "Roboto Flex", sans-serif;
   font-optical-sizing: auto;
@@ -39,3 +63,29 @@ body {
   color: var(--bs-body-color);
 }
 
+.book-cover{
+  width:220px;
+  height: 320px;
+  background: linear-gradient(
+    135deg,
+    #0d6efd,
+    #084298
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 8px 8px 20px rgba(0,0,0,.3);
+  transition: .3s ease;
+  animation:
+  floating 4s ease-in-out infinite
+}
+.book-cover:hover{
+  transform: 
+  perspective(1000px)
+  rotateY(-12deg);
+
+  box-shadow: 
+  15px 15px 30px rgba(0,0,0,.4)
+  ;
+}

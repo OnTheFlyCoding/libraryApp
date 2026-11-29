@@ -19,7 +19,16 @@ include_once (dirname(__FILE__, 2) . '/php/path.php');
   <div class="container py-2">
     <div class="row">
       <div class="col-sm fs-6 text-center">
-        <small>&copy; <?php echo date("Y"); // Shows current year ?> CSC 235 Student Name </small>
+        <small>&copy; <?php echo date("Y");
+         // Shows current year 
+         // 
+        if (isset($_SESSION['user_first'])) {
+        echo ' '. htmlspecialchars($_SESSION['user_first']);
+          # code...
+        }
+        else{
+          echo 'CSC 235 Student Name';
+        }?></small>
       </div>
     </div>
   </div>

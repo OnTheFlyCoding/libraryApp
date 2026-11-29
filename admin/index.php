@@ -80,6 +80,7 @@ ini_set('display_errors', 0); // set to 1 to display errors, 0 to hide them
       if ($result->num_rows > 0) {
         // output data of each row
         while ($row = $result->fetch_assoc()) {
+          // Highlight the current user in the table with a different background color*/
             $is_current_user = (isset($_SESSION['user_id']) && $row['user_id'] == $_SESSION['user_id']);
             $row_class = $is_current_user ? ' class="table-success"' : '';
 

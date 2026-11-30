@@ -405,7 +405,7 @@ $insert_credentials->execute();
 
 $user_id = 4;
 $username = "bobjones";
-$password_salted = crypt("SCSU2025", $salt); // same password as janesmith
+$password_salted = crypt("SCSU2027", $salt); // same password as janesmith
 $insert_credentials->execute();
 
 //End query
@@ -653,6 +653,15 @@ $db_connection -> query(
 echo nl2br("The database tables were successfully populated.\r\n");
 /* Return to homepage after 5 seconds */
 header( "refresh:10;url=/csc235_login" );
+$db_connection ->query(
+        "INSERT INTO Loans
+        (user_id,copy_id,checkout_date,due_date,loan_status)
+        VALUES
+        (2,1,
+        DATE_SUB(CURDATE(), INTERVAL 30 DAY),
+        DATE_SUB(CURDATE(),INTERVAL 16 DAY),
+        'active');"
+);
 
 /* ALWAYS CLOSE THE DB CONNECTION */
 $db_connection->close();

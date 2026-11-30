@@ -67,7 +67,8 @@ $brand_url = BASE_URL . ($dashboards[$_SESSION['user_role'] ?? 0] ?? '/index.php
           }
         ?>
       </ul>
-      <button class="btn btn-outline-dark btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
+
+      <button class="btn btn-outline-secondary btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
         <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
       </button>
       <span class="navbar-text">

@@ -63,24 +63,6 @@ body {
   color: var(--bs-body-color);
 }
 
-.bg-custom-color {
-  background-color: #168d24; /* replace with your hex or rgb green */
-}
-
-
-/* Highlight active top-level navbar links in green */
-.navbar-nav .nav-link.active,
-.navbar-nav .nav-link[aria-current="page"],
-.navbar-nav .dropdown-toggle.active {
-    color: #0beded !important;
-    font-weight: 600;
-}
-
-/* Highlight active dropdown items (inside Catalog) in green */
-.dropdown-menu .dropdown-item.active,
-.dropdown-menu .dropdown-item[aria-current="page"] {
-    background-color: #0beded !important;
-    color: #ffffff !important;
 .book-cover{
   width:220px;
   height: 320px;
@@ -106,5 +88,4 @@ body {
   box-shadow: 
   15px 15px 30px rgba(0,0,0,.4)
   ;
-}
 }

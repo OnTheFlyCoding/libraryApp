@@ -98,7 +98,6 @@ function dropdown_item($url, $text) {
           }
         ?>
       </ul>
-
       <button class="btn btn-outline-dark btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
         <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
       </button>

@@ -23,16 +23,17 @@ $brand_url = BASE_URL . ($dashboards[$_SESSION['user_role'] ?? 0] ?? '/index.php
          href="#main" goes to the element with id="main" (the <main> tag on each page). */ ?>
 <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
 <header class="mb-5">
-  <nav class="navbar navbar-expand-lg" style="background-color: #1681c4;">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="<?php echo $brand_url; ?>">
-        <i class="bi bi-book"></i> Brisk Books</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarText">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <?php /* Show Home link only when user is NOT logged in */
+<nav class="navbar navbar-expand-lg bg-custom-color">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="<?php echo $brand_url; ?>">
+    <i class="bi bi-book" aria-hidden="true"></i> Brisk Books</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <?php
+          /* Show Home link only when user is NOT logged in */
           if (!isset($_SESSION['user_name'])) {
             echo '<li class="nav-item">';
             echo '<a class="nav-link active" aria-current="page" href="' . BASE_URL . '/index.php">Home</a>';
@@ -61,25 +62,28 @@ $brand_url = BASE_URL . ($dashboards[$_SESSION['user_role'] ?? 0] ?? '/index.php
           <?php /* Guest Navigation Links */
           if (isset($_SESSION['user_name']) && $_SESSION['user_role'] == 3) {
             /* Guests share the user books page (book.php hides Reserve/Borrow for them) */
-            echo '<li class="nav-item"><a class="nav-link" href="' . BASE_URL . '/guest/index.php">Dashboard</a></li>';
-            echo '<li class="nav-item"><a class="nav-link" href="' . BASE_URL . '/user/books.php">View Available Books</a></li>';
-          } ?>
-        </ul>
-        <button class="btn btn-outline-dark btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
-          <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
-        </button>
-        <span class="navbar-text">
-          <?php /* User Information & Logout */
-          if (isset($_SESSION['user_first']) && isset($_SESSION['user_type'])) {
-            echo 'Welcome ' . htmlspecialchars($_SESSION['user_first']) . ' (' . htmlspecialchars($_SESSION['user_type']) . ')';
-            echo ' | <a href="' . BASE_URL . '/php/logout.php">Logout</a>'; // BASE_URL so it works from any folder
-          } else {
-            echo 'Not Logged In';
-          } ?>
-        </span>
-      </div>
+            nav_link(BASE_URL . '/guest/index.php', 'Dashboard');
+            nav_link(BASE_URL . '/user/books.php', 'View Available Books');
+          }
+        ?>
+      </ul>
+      <button class="btn btn-outline-dark btn-sm me-3" id="themeToggle" type="button" aria-label="Toggle dark/light mode">
+        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+      </button>
+      <span class="navbar-text">
+        <?php
+            /* User Information & Logout */
+            if (isset($_SESSION['user_first']) && isset($_SESSION['user_type'])) {
+                echo 'Welcome ' . htmlspecialchars($_SESSION['user_first']) . ' (' . htmlspecialchars($_SESSION['user_type']) . ')';
+                echo ' | <a href="' . BASE_URL . '/php/logout.php">Logout</a>'; // BASE_URL so it works from any folder
+            } else {
+                echo 'Not Logged In';
+            }
+        ?>
+      </span>
     </div>
-  </nav>
+  </div>
+</nav>
 </header>
 <script>
   (() => {

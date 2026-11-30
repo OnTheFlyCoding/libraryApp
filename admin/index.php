@@ -69,16 +69,21 @@ $page_name = "admin";
 
       if ($result->num_rows > 0) {
         // output data of each row
-        while($row = $result->fetch_assoc()) {
-          echo "<tr>";
-          echo "<th scope='row'>" . $row["user_id"] . "</th>";
-          echo "<td>" . htmlspecialchars($row["first_name"]) . "</td>";
-          echo "<td>" . htmlspecialchars($row["last_name"]) . "</td>";
-          echo "<td>" . htmlspecialchars($row["email"]) . "</td>";
-          echo "<td>" . htmlspecialchars($row["username"]) . "</td>";
-          echo "<td>" . htmlspecialchars($row["role_type"]) . "</td>";
-          echo "</tr>";
+        while ($row = $result->fetch_assoc()) {
+          // Highlight the current user in the table with a different background color*/
+            $is_current_user = (isset($_SESSION['user_id']) && $row['user_id'] == $_SESSION['user_id']);
+            $row_class = $is_current_user ? ' class="table-success"' : '';
+
+            echo "<tr{$row_class}>";
+            echo '<th scope="row">' . $row['user_id'] . '</th>';
+            echo '<td>' . htmlspecialchars($row['first_name']) . '</td>';
+            echo '<td>' . htmlspecialchars($row['last_name']) . '</td>';
+            echo '<td>' . htmlspecialchars($row['email']) . '</td>';
+            echo '<td>' . htmlspecialchars($row['username']) . '</td>';
+            echo '<td>' . htmlspecialchars($row['role_type']) . '</td>';
+            echo "</tr>";
         }
+
       } else {
         echo "<tr><td colspan='6'>No users found</td></tr>";
       }

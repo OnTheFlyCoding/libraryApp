@@ -177,6 +177,10 @@ $db_connection->close();
         <div class="card">
           <div class="card-header"><h1 class="h3 mb-0"><?= htmlspecialchars($book['title']) ?></h1></div>
           <div class="card-body">
+            <div class="book-cover">
+              <i ><?= htmlspecialchars($book['title']) ?></i>
+
+            </div>
             <?php /* dl/dt/dd = a list of labels (dt) and values (dd); row/col-sm make it 2 columns */ ?>
             <dl class="row mb-4">
               <dt class="col-sm-3">Author(s)</dt> <dd class="col-sm-9"><?= htmlspecialchars($book['authors'] ?? 'Unknown') ?></dd>

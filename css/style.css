@@ -39,8 +39,8 @@ body {
   color: var(--bs-body-color);
 }
 
-.bg-custom-blue {
-  background-color: #3476d2; /* replace with your hex or rgb blue */
+.bg-custom-color {
+  background-color: #168d24; /* replace with your hex or rgb green */
 }
 
 
@@ -48,13 +48,13 @@ body {
 .navbar-nav .nav-link.active,
 .navbar-nav .nav-link[aria-current="page"],
 .navbar-nav .dropdown-toggle.active {
-    color: #21db08 !important;
+    color: #0beded !important;
     font-weight: 600;
 }
 
 /* Highlight active dropdown items (inside Catalog) in green */
 .dropdown-menu .dropdown-item.active,
 .dropdown-menu .dropdown-item[aria-current="page"] {
-    background-color: #21db08 !important;
+    background-color: #0beded !important;
     color: #ffffff !important;
 }

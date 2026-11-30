@@ -36,7 +36,7 @@ function dropdown_item($url, $text) {
          href="#main" goes to the element with id="main" (the <main> tag on each page). */ ?>
 <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
 <header class="mb-5">
-<nav class="navbar navbar-expand-lg bg-custom-blue">
+<nav class="navbar navbar-expand-lg bg-custom-color">
   <div class="container-fluid">
     <a class="navbar-brand" href="<?php echo $brand_url; ?>">
     <i class="bi bi-book" aria-hidden="true"></i> Brisk Books</a>
